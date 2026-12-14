@@ -1,0 +1,10 @@
+[package]
+name = "metro-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "地铁路线规划核心算法库（零第三方依赖，全部数据结构与算法手写实现）"
+
+# 注意：本 crate 刻意不引入任何第三方依赖（no petgraph / no rand / no serde），
+# 图、堆、队列、Trie、并查集、各类最短路与网络分析算法均为手写。
+[dependencies]

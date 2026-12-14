@@ -1,0 +1,4 @@
+# 在 Linux 上交叉编译 Windows 版本时使用 mingw-w64 链接器：
+#   cargo build --release --target x86_64-pc-windows-gnu
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"

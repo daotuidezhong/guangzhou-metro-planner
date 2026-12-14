@@ -1,0 +1,23 @@
+[package]
+name = "metro-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "广州地铁路线规划系统：图形界面与命令行终端"
+
+[lib]
+name = "metro_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "metro-planner"
+path = "src/bin/gui.rs"
+
+[[bin]]
+name = "metro-cli"
+path = "src/bin/cli.rs"
+
+[dependencies]
+metro-core = { path = "../metro-core" }
+# 仅用于绘制图形界面；所有数据结构与算法都在 metro-core 中手写实现
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "x11", "wayland", "system_fonts", "clipboard"] }
