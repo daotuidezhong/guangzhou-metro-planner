@@ -43,6 +43,20 @@ pub fn load(explicit: Option<&Path>) -> Loaded {
         Some(p) => vec![p.to_path_buf()],
         None => candidate_paths(),
     };
+    // 单个 exe 也能直接运行：首次启动若找不到数据文件，就在程序旁边生成 data/guangzhou.metro，
+    // 之后照常从这个文件读取（满足“地图数据存放在文件中、启动时自动读取”），用户也可以用记事本修改它。
+    if explicit.is_none() && !paths.iter().any(|p| p.is_file()) {
+        if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.join("data"))) {
+            let file = dir.join(DATA_FILE);
+            if std::fs::create_dir_all(&dir).is_ok() && std::fs::write(&file, BUILTIN_DATA).is_ok() {
+                let mut loaded = load(Some(&file));
+                loaded.notice.get_or_insert_with(|| {
+                    format!("首次运行：已在程序旁边生成数据文件 {}，以后启动都会自动读取它，可用记事本修改。", loaded.source)
+                });
+                return loaded;
+            }
+        }
+    }
     if let Some(p) = paths.iter().find(|p| p.is_file()) {
         return match Engine::load_file(p) {
             Ok(engine) => {

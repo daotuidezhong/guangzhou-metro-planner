@@ -8,7 +8,7 @@
 
 | 你想做什么 | 做法 |
 |---|---|
-| 直接运行（Windows） | 解压发布包，双击 `metro-planner.exe`（图形界面）或 `metro-cli.exe`（终端版） |
+| 直接运行（Windows） | 只需一个 `metro-planner.exe`，双击即可。首次运行会在 exe 旁边自动生成 `data/guangzhou.metro`，以后每次启动都从这个文件读取 |
 | 从源码运行 | 安装 [Rust](https://rustup.rs) 后，在本目录执行 `cargo run --release --bin metro-planner` |
 | 运行全部测试 | `cargo test --release`（34 个测试：13 个单元测试 + 21 个集成测试） |
 | 在 Linux 上交叉编译 Windows 版 | `rustup target add x86_64-pc-windows-gnu`，装好 `mingw-w64`，再执行 `cargo build --release --target x86_64-pc-windows-gnu` |
@@ -21,7 +21,7 @@
 4. 当前目录下的 `data/`
 5. 当前目录
 
-这些位置都找不到时，程序使用编译进 exe 的同一份数据，并在界面上提示。另外可以用 `--data 路径` 指定其他数据文件。修改数据文件后，点击界面右上角的“重新载入数据”即可生效。
+这些位置都找不到时（例如只拷了一个 exe），程序会在 exe 旁边生成 `data/guangzhou.metro` 再读取它；只有在该目录不可写时才直接使用编译进 exe 的同一份数据。另外可以用 `--data 路径` 指定其他数据文件。修改数据文件后，点击界面右上角的“重新载入数据”即可生效。
 
 ## 目录结构
 
